@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+/*
+  Sweet Web Beauty — design tokens
+  Base palette from the brief, with contrast-checked additions (WCAG 2.2 AA):
+  - cocoa #342B2B on cream: 13:1
+  - rose-deep #9E4F64 on cream: 5.4:1 (text, primary accents)
+  - muted #6B5E5E on cream: 5.9:1, on blush: 4.8:1
+  - rose #C87E91 (3.1:1) is decorative only — never used for text.
+*/
+:root {
+  --background: #fff9f5;
+  --foreground: #342b2b;
+  --card: #ffffff;
+  --card-foreground: #342b2b;
+  --popover: #ffffff;
+  --popover-foreground: #342b2b;
+  --primary: #342b2b;
+  --primary-foreground: #ffffff;
+  --secondary: #f4dde3;
+  --secondary-foreground: #342b2b;
+  --muted: #f3ebe6;
+  --muted-foreground: #6b5e5e;
+  --accent: #f4dde3;
+  --accent-foreground: #342b2b;
+  --destructive: #b42318;
+  --border: #eadfd7;
+  --input: #d9c8bf;
+  --ring: #9e4f64;
+  --radius: 0.875rem;
+
+  --blush: #f4dde3;
+  --cream: #fff9f5;
+  --sand: #eadfd7;
+  --cocoa: #342b2b;
+  --rose: #c87e91;
+  --rose-deep: #9e4f64;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-blush: var(--blush);
+  --color-cream: var(--cream);
+  --color-sand: var(--sand);
+  --color-cocoa: var(--cocoa);
+  --color-rose: var(--rose);
+  --color-rose-deep: var(--rose-deep);
+
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes shimmer {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.55;
+    }
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--blush);
+    color: var(--cocoa);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
